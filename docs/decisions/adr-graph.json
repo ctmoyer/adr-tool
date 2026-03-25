@@ -1,0 +1,56 @@
+{
+  "version": "1",
+  "updated_at": "2026-03-25T03:34:31Z",
+  "adr_dir": "docs/decisions",
+  "nodes": {
+    "0000": {
+      "id": "0000",
+      "filename": "0000-use-madr.md",
+      "title": "Use Markdown Architectural Decision Records",
+      "status": "accepted",
+      "date": "2026-03-24",
+      "decision_makers": [
+        "Chris Moyer"
+      ],
+      "consulted": null,
+      "informed": null
+    },
+    "0001": {
+      "id": "0001",
+      "filename": "0001-use-go.md",
+      "title": "Use Go for the CLI Implementation",
+      "status": "accepted",
+      "date": "2026-03-24",
+      "decision_makers": [
+        "Chris Moyer"
+      ],
+      "consulted": null,
+      "informed": null
+    },
+    "0002": {
+      "id": "0002",
+      "filename": "0002-persist-graph-as-json.md",
+      "title": "Persist the Graph Index as JSON",
+      "status": "accepted",
+      "date": "2026-03-24",
+      "decision_makers": [
+        "Chris Moyer"
+      ],
+      "consulted": null,
+      "informed": null
+    },
+    "0003": {
+      "id": "0003",
+      "filename": "0003-graph-index-data-model.md",
+      "title": "Graph Index Data Model",
+      "status": "accepted",
+      "date": "2026-03-24",
+      "decision_makers": [
+        "Chris Moyer"
+      ],
+      "consulted": null,
+      "informed": null
+    }
+  },
+  "edges": null
+}
