@@ -4,6 +4,8 @@ date: 2026-03-24
 decision-makers: Chris Moyer
 consulted:
 informed:
+requires: 0002
+relates-to: 0001
 ---
 
 # Graph Index Data Model

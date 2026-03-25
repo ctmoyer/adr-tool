@@ -130,6 +130,64 @@ func TestParseFile_BodyLinks(t *testing.T) {
 	}
 }
 
+func TestParseFile_BodyLinks_AllStyles(t *testing.T) {
+	content := `---
+status: accepted
+date: 2026-01-01
+decision-makers: Alice
+consulted:
+informed:
+---
+
+# Test Link Styles
+
+Standard hyperlink: [Use Go](0001-use-go.md)
+Deep relative path: [Use Go](../../docs/decisions/0001-use-go.md)
+Wikilink slug: [[0002-persist-graph-as-json]]
+Wikilink with display text: [[0003-graph-index-data-model|Data Model]]
+Wikilink bare ID: [[0004]]
+Self-link should be excluded: [[0010-self]]
+`
+	path, name := writeTempADR(t, "0010-self.md", content)
+	node, err := parser.ParseFile(path, name)
+	if err != nil {
+		t.Fatalf("ParseFile error: %v", err)
+	}
+
+	found := map[string]bool{}
+	for _, id := range node.BodyLinks {
+		found[id] = true
+	}
+
+	cases := []struct {
+		id   string
+		desc string
+	}{
+		{"0001", "standard hyperlink [text](0001-foo.md)"},
+		{"0002", "wikilink slug [[0002-foo]]"},
+		{"0003", "wikilink with display text [[0003-foo|Display]]"},
+		{"0004", "wikilink bare ID [[0004]]"},
+	}
+	for _, tc := range cases {
+		if !found[tc.id] {
+			t.Errorf("expected body link %s from %s, got %v", tc.id, tc.desc, node.BodyLinks)
+		}
+	}
+	if found["0010"] {
+		t.Error("self-link 0010 should not appear in BodyLinks")
+	}
+	// 0001 should appear only once even though linked via hyperlink and could match relative path
+	count := 0
+	for _, id := range node.BodyLinks {
+		if id == "0001" {
+			count++
+		}
+	}
+	if count != 1 {
+		t.Errorf("0001 should appear exactly once, got %d", count)
+	}
+}
+
 func TestParseFile_NonADRFilename(t *testing.T) {
 	path, name := writeTempADR(t, "adr-template.md", "# Template\n")
 	node, err := parser.ParseFile(path, name)

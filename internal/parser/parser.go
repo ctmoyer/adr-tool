@@ -12,8 +12,17 @@ import (
 // filenameIDRe matches the 4-digit prefix of an ADR filename.
 var filenameIDRe = regexp.MustCompile(`^(\d{4})-`)
 
-// bodyLinkRe matches relative Markdown links to other ADR files: [text](NNNN-title.md)
-var bodyLinkRe = regexp.MustCompile(`\[.*?\]\((?:\.\.?/)?(\d{4}-[^)]+\.md)\)`)
+// bodyLinkRe matches standard Markdown hyperlinks to other ADR files:
+//   [text](0001-foo.md)
+//   [text](../decisions/0001-foo.md)
+//   [text](../../some/path/0001-foo.md)
+var bodyLinkRe = regexp.MustCompile(`\[.*?\]\((?:[^)]*?/)?(\d{4}-[^)]+\.md)\)`)
+
+// wikilinkRe matches wikilink-style references:
+//   [[0001-foo-bar]]
+//   [[0001-foo-bar|Display Text]]
+//   [[0001]]
+var wikilinkRe = regexp.MustCompile(`\[\[(\d{4}(?:-[^\]|]*)??)(?:\|[^\]]*)?\]\]`)
 
 // supersededByRe extracts the target ID from status strings like
 // "superseded by ADR-0005" or "superseded by ADR 0005" or "superseded by 0005"
@@ -113,25 +122,44 @@ func extractH1(body string) string {
 }
 
 // extractBodyLinks returns a deduplicated list of ADR IDs found as
-// relative Markdown links in the body, excluding the node's own ID.
+// Markdown hyperlinks or wikilinks in the body, excluding the node's own ID.
+// Supported formats:
+//   [text](0001-foo.md)             — standard hyperlink
+//   [text](../path/0001-foo.md)     — relative path hyperlink
+//   [[0001-foo-bar]]                — wikilink (filename slug)
+//   [[0001-foo-bar|Display Text]]   — wikilink with display text
+//   [[0001]]                        — wikilink (bare ID)
 func extractBodyLinks(body string, selfID string) []string {
-	matches := bodyLinkRe.FindAllStringSubmatch(body, -1)
 	seen := map[string]bool{}
 	var result []string
-	for _, m := range matches {
-		linkedFilename := m[1]
-		// Extract the 4-digit ID from the linked filename
-		idm := filenameIDRe.FindStringSubmatch(linkedFilename)
-		if idm == nil {
-			continue
+
+	addID := func(id string) {
+		if id == selfID || seen[id] {
+			return
 		}
-		linkedID := idm[1]
-		if linkedID == selfID || seen[linkedID] {
-			continue
-		}
-		seen[linkedID] = true
-		result = append(result, linkedID)
+		seen[id] = true
+		result = append(result, id)
 	}
+
+	// Standard markdown hyperlinks: [text](path/to/0001-foo.md)
+	for _, m := range bodyLinkRe.FindAllStringSubmatch(body, -1) {
+		linkedFilename := m[1]
+		if idm := filenameIDRe.FindStringSubmatch(linkedFilename); idm != nil {
+			addID(idm[1])
+		}
+	}
+
+	// Wikilinks: [[0001-foo]] or [[0001-foo|Display]] or [[0001]]
+	for _, m := range wikilinkRe.FindAllStringSubmatch(body, -1) {
+		target := m[1] // either "0001-foo-bar" or "0001"
+		if idm := filenameIDRe.FindStringSubmatch(target); idm != nil {
+			addID(idm[1])
+		} else if len(target) == 4 {
+			// bare 4-digit ID: [[0001]]
+			addID(target)
+		}
+	}
+
 	return result
 }
 

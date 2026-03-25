@@ -4,6 +4,7 @@ date: 2026-03-24
 decision-makers: Chris Moyer
 consulted:
 informed:
+requires: 0001
 ---
 
 # Persist the Graph Index as JSON
