@@ -35,7 +35,7 @@ Chosen option: "Go", because it produces a single statically-linked binary with 
 ### Consequences
 
 * Good, because `go build` produces a single binary that can be copied to any machine.
-* Good, because `go install github.com/chrismoyer/adr-tool/cmd/adr@latest` is a one-line install for anyone with Go.
+* Good, because `go install github.com/ctmoyer/adr-tool/cmd/adr@latest` is a one-line install for anyone with Go.
 * Good, because the standard library covers flag parsing, JSON, regex, filepath walking, and file I/O — only one external dependency is needed (`gopkg.in/yaml.v3` for YAML front matter).
 * Good, because Go's explicit error handling and type system make the generated code straightforward to audit.
 * Neutral, because the implementer (an agent) needs Go 1.22+ installed to build, but end-users do not.
@@ -43,7 +43,7 @@ Chosen option: "Go", because it produces a single statically-linked binary with 
 
 ### Confirmation
 
-The presence of `go.mod` declaring `module github.com/chrismoyer/adr-tool` and a successful `go build -o adr ./cmd/adr` producing a working binary confirms adherence to this decision.
+The presence of `go.mod` declaring `module github.com/ctmoyer/adr-tool` and a successful `go build -o adr ./cmd/adr` producing a working binary confirms adherence to this decision.
 
 ## Pros and Cons of the Options
 
@@ -74,5 +74,5 @@ The presence of `go.mod` declaring `module github.com/chrismoyer/adr-tool` and a
 ## More Information
 
 The full implementation specification is in `adr-tool-spec.md` in this same directory.
-Go module path: `github.com/chrismoyer/adr-tool`
+Go module path: `github.com/ctmoyer/adr-tool`
 Entrypoint binary: `adr`

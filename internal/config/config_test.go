@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/chrismoyer/adr-tool/internal/config"
+	"github.com/ctmoyer/adr-tool/internal/config"
 )
 
 func TestLoadDefaults(t *testing.T) {

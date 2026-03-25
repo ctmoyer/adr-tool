@@ -5,8 +5,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/chrismoyer/adr-tool/internal/graph"
-	"github.com/chrismoyer/adr-tool/internal/index"
+	"github.com/ctmoyer/adr-tool/internal/graph"
+	"github.com/ctmoyer/adr-tool/internal/index"
 )
 
 func writeADR(t *testing.T, dir, name, content string) {

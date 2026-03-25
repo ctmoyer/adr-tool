@@ -1,0 +1,9 @@
+# Build output
+adr
+adr-linux-amd64
+adr-darwin-arm64
+adr.exe
+
+# Config and generated index (project-local, not part of the tool's own source)
+.adr.toml
+docs/decisions/adr-graph.json

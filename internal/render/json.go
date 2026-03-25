@@ -3,7 +3,7 @@ package render
 import (
 	"encoding/json"
 
-	"github.com/chrismoyer/adr-tool/internal/graph"
+	"github.com/ctmoyer/adr-tool/internal/graph"
 )
 
 type JSONRenderer struct{}

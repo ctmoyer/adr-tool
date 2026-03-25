@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/chrismoyer/adr-tool/internal/graph"
-	"github.com/chrismoyer/adr-tool/internal/parser"
+	"github.com/ctmoyer/adr-tool/internal/graph"
+	"github.com/ctmoyer/adr-tool/internal/parser"
 )
 
 // Build scans adrDir for MADR files, parses them, builds the GraphIndex,

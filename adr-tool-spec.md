@@ -39,7 +39,7 @@ It does three things:
 - Single binary, no runtime required on target machines
 - One external dependency: `gopkg.in/yaml.v3`
 - All other functionality uses Go stdlib
-- Module path: `github.com/chrismoyer/adr-tool`
+- Module path: `github.com/ctmoyer/adr-tool`
 - Binary name: `adr`
 - Go version: 1.22
 
@@ -105,7 +105,7 @@ It does three things:
 ### `go.mod`
 
 ```
-module github.com/chrismoyer/adr-tool
+module github.com/ctmoyer/adr-tool
 
 go 1.22
 
@@ -319,7 +319,7 @@ import (
     "regexp"
     "strings"
 
-    "github.com/chrismoyer/adr-tool/internal/graph"
+    "github.com/ctmoyer/adr-tool/internal/graph"
     "gopkg.in/yaml.v3"
 )
 
@@ -485,7 +485,7 @@ import (
     "strings"
     "time"
 
-    "github.com/chrismoyer/adr-tool/internal/parser"
+    "github.com/ctmoyer/adr-tool/internal/parser"
 )
 
 // Build scans adrDir for MADR files, parses them, builds the GraphIndex,
@@ -612,7 +612,7 @@ import (
     "fmt"
     "strings"
 
-    "github.com/chrismoyer/adr-tool/internal/graph"
+    "github.com/ctmoyer/adr-tool/internal/graph"
 )
 
 // Options controls subgraph extraction.
@@ -734,7 +734,7 @@ package render
 import (
     "fmt"
 
-    "github.com/chrismoyer/adr-tool/internal/graph"
+    "github.com/ctmoyer/adr-tool/internal/graph"
 )
 
 // Renderer produces a string representation of a Subgraph.
@@ -791,7 +791,7 @@ import (
     "sort"
     "strings"
 
-    "github.com/chrismoyer/adr-tool/internal/graph"
+    "github.com/ctmoyer/adr-tool/internal/graph"
 )
 
 type TextRenderer struct{}
@@ -888,7 +888,7 @@ import (
     "sort"
     "strings"
 
-    "github.com/chrismoyer/adr-tool/internal/graph"
+    "github.com/ctmoyer/adr-tool/internal/graph"
 )
 
 type MermaidRenderer struct{}
@@ -951,7 +951,7 @@ import (
     "sort"
     "strings"
 
-    "github.com/chrismoyer/adr-tool/internal/graph"
+    "github.com/ctmoyer/adr-tool/internal/graph"
 )
 
 type DotRenderer struct{}
@@ -1011,7 +1011,7 @@ package render
 import (
     "encoding/json"
 
-    "github.com/chrismoyer/adr-tool/internal/graph"
+    "github.com/ctmoyer/adr-tool/internal/graph"
 )
 
 type JSONRenderer struct{}
@@ -1457,7 +1457,7 @@ Write tests for at minimum:
 ### Install globally
 
 ```bash
-go install github.com/chrismoyer/adr-tool/cmd/adr@latest
+go install github.com/ctmoyer/adr-tool/cmd/adr@latest
 ```
 
 This installs the `adr` binary to `$GOPATH/bin` (or `$HOME/go/bin`).

@@ -3,8 +3,8 @@ package query_test
 import (
 	"testing"
 
-	"github.com/chrismoyer/adr-tool/internal/graph"
-	"github.com/chrismoyer/adr-tool/internal/query"
+	"github.com/ctmoyer/adr-tool/internal/graph"
+	"github.com/ctmoyer/adr-tool/internal/query"
 )
 
 func makeTestIndex() *graph.GraphIndex {

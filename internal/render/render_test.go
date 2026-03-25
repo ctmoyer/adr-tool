@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/chrismoyer/adr-tool/internal/graph"
-	"github.com/chrismoyer/adr-tool/internal/render"
+	"github.com/ctmoyer/adr-tool/internal/graph"
+	"github.com/ctmoyer/adr-tool/internal/render"
 )
 
 func makeTestSubgraph() *graph.Subgraph {

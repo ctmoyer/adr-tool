@@ -5,7 +5,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/chrismoyer/adr-tool/internal/graph"
+	"github.com/ctmoyer/adr-tool/internal/graph"
 )
 
 type TextRenderer struct{}

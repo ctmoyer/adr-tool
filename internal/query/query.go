@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/chrismoyer/adr-tool/internal/graph"
+	"github.com/ctmoyer/adr-tool/internal/graph"
 )
 
 // Options controls subgraph extraction.

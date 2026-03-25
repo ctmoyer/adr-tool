@@ -7,7 +7,7 @@ It indexes a folder of MADR files into a persistent JSON graph, queries that gra
 ## Install
 
 ```bash
-go install github.com/chrismoyer/adr-tool/cmd/adr@latest
+go install github.com/ctmoyer/adr-tool/cmd/adr@latest
 ```
 
 Or build from source:
@@ -104,4 +104,4 @@ GOOS=windows GOARCH=amd64 go build -o adr.exe ./cmd/adr
 
 ## Module path
 
-`github.com/chrismoyer/adr-tool`
+`github.com/ctmoyer/adr-tool`

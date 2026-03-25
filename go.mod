@@ -1,4 +1,4 @@
-module github.com/chrismoyer/adr-tool
+module github.com/ctmoyer/adr-tool
 
 go 1.22
 

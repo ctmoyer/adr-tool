@@ -5,7 +5,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/chrismoyer/adr-tool/internal/graph"
+	"github.com/ctmoyer/adr-tool/internal/graph"
 	"gopkg.in/yaml.v3"
 )
 

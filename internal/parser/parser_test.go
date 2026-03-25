@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/chrismoyer/adr-tool/internal/parser"
+	"github.com/ctmoyer/adr-tool/internal/parser"
 )
 
 const sampleADR = `---

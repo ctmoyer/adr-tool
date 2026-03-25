@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"sort"
 
-	"github.com/chrismoyer/adr-tool/internal/graph"
+	"github.com/ctmoyer/adr-tool/internal/graph"
 )
 
 // Renderer produces a string representation of a Subgraph.
